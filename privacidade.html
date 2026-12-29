@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade — Black Conteúdo Pronto</title><meta name="description" content="Como as páginas do Black Conteúdo Pronto tratam dados: sem cadastro, UTM apenas na sessão, pagamento pela Kiwify.">
+<link rel="canonical" href="https://rayssarios14-byte.github.io/black-salao/privacidade.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Privacidade — Black Conteúdo Pronto">
+<meta property="og:description" content="Como as páginas do Black Conteúdo Pronto tratam dados: sem cadastro, UTM apenas na sessão, pagamento pela Kiwify."><meta property="og:url" content="https://rayssarios14-byte.github.io/black-salao/privacidade.html">
+<meta property="og:image" content="https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg"><meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg"><style>:root{--bg:#0a0a0a;--panel:#141414;--gold:#d4af37;--gold2:#f2d67c;--text:#f7f2e7;--muted:#c9c2b4;--line:#2c2c2c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{width:min(860px,92%);margin:0 auto;padding:40px 0 70px}
+a{color:var(--gold2)}h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12}h2{margin-top:1.6em}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.lead,.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171200;font-weight:900;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid #4a4230}
+textarea,input,select{width:100%;background:#0f0f0f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 14px;font:inherit}
+label{font-weight:700;font-size:.92rem}footer{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:#9b9587;font-size:.9rem}
+nav a{margin-right:14px;font-size:.92rem;text-decoration:none}code{background:#1b1b1b;padding:2px 6px;border-radius:6px;word-break:break-all}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}</style></head>
+<body><div class="wrap">
+<nav aria-label="Principal"><a href="index.html">Página de vendas</a><a href="artigo-o-que-postar-salao.html">Ideias do que postar</a><a href="afiliados.html">Afiliados</a><a href="suporte.html">Suporte</a></nav>
+
+<p class="eyebrow">Privacidade</p>
+<h1>Política de privacidade</h1>
+<p class="muted">Última atualização: 29/12/2026.</p>
+<h2>Esta página</h2>
+<p>As páginas da marca (hospedadas no GitHub Pages) <strong>não pedem cadastro</strong> e não usam cookies de publicidade. Para medir de onde veio uma visita, parâmetros de campanha da URL (UTM/src) podem ficar guardados apenas na sessão do seu navegador (sessionStorage) e são repassados ao link de checkout, para a venda registrar a origem. Nada disso identifica você pessoalmente nesta página.</p>
+<h2>Compra e pagamento</h2>
+<p>Dados de compra, pagamento e acesso à área de membros são tratados pela <strong>Kiwify</strong>, conforme a política de privacidade dela. Não recebemos dados completos do seu cartão.</p>
+<h2>Amostra grátis</h2>
+<p>O download da amostra é direto, sem cadastro e sem coleta de e-mail nesta página.</p>
+<h2>Seus direitos (LGPD)</h2>
+<p>Você pode pedir informações sobre dados tratados na compra pelos canais da Kiwify e pelo suporte descrito em <a href="suporte.html">Suporte</a> (respondendo ao e-mail de confirmação da compra).</p>
+
+<footer><p><strong>Black Conteúdo Pronto — Salão &amp; Beleza 30 Dias.</strong> Material digital de apoio. Não promete clientes, agenda ou faturamento.</p>
+<p><a href="suporte.html">Suporte</a> · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="afiliados.html">Afiliados</a></p></footer>
+</div>
+<script>
+/* Medição UTM sem cookies de terceiros: captura utm e src/sck da URL,
+   guarda na sessão e repassa aos links de checkout (Kiwify) e internos.
+   Sem UTM, marca src com a página de origem para a venda ter origem no Kiwify. */
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','src','sck','s1','s2','s3'];
+  var q=new URLSearchParams(location.search), saved={};
+  try{saved=JSON.parse(sessionStorage.getItem('bcp_utm')||'{}')}catch(e){}
+  KEYS.forEach(function(k){var v=q.get(k); if(v) saved[k]=v.slice(0,120)});
+  try{sessionStorage.setItem('bcp_utm',JSON.stringify(saved))}catch(e){}
+  var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var u; try{u=new URL(a.href,location.href)}catch(e){return}
+    var isCheckout=u.hostname==='pay.kiwify.com.br';
+    var isInternal=u.origin===location.origin;
+    if(!isCheckout && !isInternal) return;
+    KEYS.forEach(function(k){ if(saved[k] && !u.searchParams.has(k)) u.searchParams.set(k,saved[k]) });
+    if(isCheckout && !u.searchParams.has('src') && !u.searchParams.has('utm_source'))
+      u.searchParams.set('src','pagina-'+page);
+    a.href=u.toString();
+    if(isCheckout) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'checkout_click',page:page,utm:saved});
+    });
+    if(a.hasAttribute('download')) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'sample_download',page:page,utm:saved});
+    });
+  });
+})();
+</script>
+</body></html>

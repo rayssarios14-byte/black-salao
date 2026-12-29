@@ -1,7 +1,8 @@
 # Black Conteúdo Pronto — Salão & Beleza 30 Dias
 
-Página de vendas estática do produto (R$ 47, pagamento único via Kiwify).
+Página de vendas: https://rayssarios14-byte.github.io/black-salao/
+Afiliados: https://rayssarios14-byte.github.io/black-salao/afiliados.html · Pacote do afiliado: https://rayssarios14-byte.github.io/black-salao/pacote-afiliado.html
+Artigo SEO: https://rayssarios14-byte.github.io/black-salao/artigo-o-que-postar-salao.html
+Checkout Kiwify R$ 47: https://pay.kiwify.com.br/68lEIRh
 
-- Checkout: https://pay.kiwify.com.br/68lEIRh
-- Amostra grátis de 5 dias embutida na página (download direto, sem cadastro).
-- Sem promessa de clientes, agenda ou faturamento: é material de conteúdo pronto para adaptar.
+Material digital de apoio. Não promete clientes, agenda ou faturamento.

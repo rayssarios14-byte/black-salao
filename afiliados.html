@@ -30,7 +30,7 @@
   footer{text-align:center;color:var(--muted);font-size:.85rem;margin-top:48px;border-top:1px solid var(--line);padding-top:20px}
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-</head>
+<link rel="canonical" href="https://rayssarios14-byte.github.io/black-salao/afiliados.html"></head>
 <body>
 <div class="wrap">
   <p class="brand">Black Conteúdo Pronto</p>
@@ -73,5 +73,37 @@
 
   <footer>Black Conteúdo Pronto — material de apoio para salões e profissionais de beleza. Comissão paga pela Kiwify por venda confirmada; volume de vendas depende da sua divulgação.</footer>
 </div>
+<p style="text-align:center"><a href="pacote-afiliado.html" style="color:var(--gold2)">Pacote do afiliado: textos, roteiros e gerador de links com UTM</a></p>
+<script>
+/* Medição UTM sem cookies de terceiros: captura utm e src/sck da URL,
+   guarda na sessão e repassa aos links de checkout (Kiwify) e internos.
+   Sem UTM, marca src com a página de origem para a venda ter origem no Kiwify. */
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','src','sck','s1','s2','s3'];
+  var q=new URLSearchParams(location.search), saved={};
+  try{saved=JSON.parse(sessionStorage.getItem('bcp_utm')||'{}')}catch(e){}
+  KEYS.forEach(function(k){var v=q.get(k); if(v) saved[k]=v.slice(0,120)});
+  try{sessionStorage.setItem('bcp_utm',JSON.stringify(saved))}catch(e){}
+  var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var u; try{u=new URL(a.href,location.href)}catch(e){return}
+    var isCheckout=u.hostname==='pay.kiwify.com.br';
+    var isInternal=u.origin===location.origin;
+    if(!isCheckout && !isInternal) return;
+    KEYS.forEach(function(k){ if(saved[k] && !u.searchParams.has(k)) u.searchParams.set(k,saved[k]) });
+    if(isCheckout && !u.searchParams.has('src') && !u.searchParams.has('utm_source'))
+      u.searchParams.set('src','pagina-'+page);
+    a.href=u.toString();
+    if(isCheckout) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'checkout_click',page:page,utm:saved});
+    });
+    if(a.hasAttribute('download')) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'sample_download',page:page,utm:saved});
+    });
+  });
+})();
+</script>
 </body>
 </html>

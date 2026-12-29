@@ -9,6 +9,8 @@
 <meta property="og:title" content="Black Conteúdo Pronto — Salão &amp; Beleza 30 Dias">
 <meta property="og:description" content="Conteúdo pronto para adaptar e postar: 30 dias, 10 roteiros de reels e 15 mensagens de WhatsApp. Amostra grátis de 5 dias.">
 <meta property="og:image" content="https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg">
+<link rel="canonical" href="https://rayssarios14-byte.github.io/black-salao/">
+<meta property="og:url" content="https://rayssarios14-byte.github.io/black-salao/">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg">
 <style>
@@ -189,6 +191,19 @@ footer{border-top:1px solid var(--line);padding:34px 0 96px;color:#9b9587;font-s
       <details><summary>Posso compartilhar ou revender o material?</summary><p>Não. O material é para uso no seu próprio negócio. Compartilhar, revender ou redistribuir o conteúdo não é permitido.</p></details>
     </div>
   </section>
+
+  <section id="suporte" style="padding-top:0">
+    <div class="wrap">
+      <h2>Suporte, reembolso e regras claras</h2>
+      <div class="split">
+        <div class="card"><h3>Não conseguiu acessar?</h3>
+          <p>Após a confirmação do pagamento, o acesso fica na área de membros da Kiwify, no e-mail usado na compra. Boleto pode levar mais tempo para confirmar. Se travar, veja o passo a passo em <a href="suporte.html">Suporte</a>.</p></div>
+        <div class="card"><h3>Reembolso</h3>
+          <p>Compra feita pela internet tem direito de arrependimento em até 7 dias corridos, conforme o Código de Defesa do Consumidor. O pedido é feito pela Kiwify, no e-mail de confirmação da compra. Detalhes em <a href="termos.html">Termos de uso</a>.</p></div>
+      </div>
+      <p class="micro" style="margin-top:16px">O que você recebe são textos, legendas, stories e roteiros prontos para adaptar — não são artes finalizadas nem gestão das suas redes. Veja também <a href="privacidade.html">Privacidade</a> e a página para <a href="afiliados.html">afiliados</a>.</p>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -199,5 +214,37 @@ footer{border-top:1px solid var(--line);padding:34px 0 96px;color:#9b9587;font-s
 </footer>
 
 <div class="sticky-cta"><a class="btn btn-gold" href="https://pay.kiwify.com.br/68lEIRh" rel="noopener">Quero os 30 dias — R$ 47</a></div>
+
+<script>
+/* Medição UTM sem cookies de terceiros: captura utm e src/sck da URL,
+   guarda na sessão e repassa aos links de checkout (Kiwify) e internos.
+   Sem UTM, marca src com a página de origem para a venda ter origem no Kiwify. */
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','src','sck','s1','s2','s3'];
+  var q=new URLSearchParams(location.search), saved={};
+  try{saved=JSON.parse(sessionStorage.getItem('bcp_utm')||'{}')}catch(e){}
+  KEYS.forEach(function(k){var v=q.get(k); if(v) saved[k]=v.slice(0,120)});
+  try{sessionStorage.setItem('bcp_utm',JSON.stringify(saved))}catch(e){}
+  var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var u; try{u=new URL(a.href,location.href)}catch(e){return}
+    var isCheckout=u.hostname==='pay.kiwify.com.br';
+    var isInternal=u.origin===location.origin;
+    if(!isCheckout && !isInternal) return;
+    KEYS.forEach(function(k){ if(saved[k] && !u.searchParams.has(k)) u.searchParams.set(k,saved[k]) });
+    if(isCheckout && !u.searchParams.has('src') && !u.searchParams.has('utm_source'))
+      u.searchParams.set('src','pagina-'+page);
+    a.href=u.toString();
+    if(isCheckout) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'checkout_click',page:page,utm:saved});
+    });
+    if(a.hasAttribute('download')) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'sample_download',page:page,utm:saved});
+    });
+  });
+})();
+</script>
 </body>
 </html>

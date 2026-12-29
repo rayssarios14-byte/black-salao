@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pacote do afiliado — Black Conteúdo Pronto Salão & Beleza</title><meta name="description" content="Textos, roteiros faceless, capa e gerador de links com UTM para afiliados do Black Conteúdo Pronto (50% de comissão).">
+<link rel="canonical" href="https://rayssarios14-byte.github.io/black-salao/pacote-afiliado.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Pacote do afiliado — Black Conteúdo Pronto Salão & Beleza">
+<meta property="og:description" content="Textos, roteiros faceless, capa e gerador de links com UTM para afiliados do Black Conteúdo Pronto (50% de comissão)."><meta property="og:url" content="https://rayssarios14-byte.github.io/black-salao/pacote-afiliado.html">
+<meta property="og:image" content="https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg"><meta name="theme-color" content="#0a0a0a">
+<link rel="icon" href="https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg"><style>:root{--bg:#0a0a0a;--panel:#141414;--gold:#d4af37;--gold2:#f2d67c;--text:#f7f2e7;--muted:#c9c2b4;--line:#2c2c2c}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+.wrap{width:min(860px,92%);margin:0 auto;padding:40px 0 70px}
+a{color:var(--gold2)}h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.12}h2{margin-top:1.6em}
+.eyebrow{color:var(--gold);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:.78rem}
+.lead,.muted{color:var(--muted)}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#171200;font-weight:900;padding:14px 24px;border-radius:999px;text-decoration:none;border:0;cursor:pointer}
+.btn-ghost{background:transparent;color:var(--gold2);border:1px solid #4a4230}
+textarea,input,select{width:100%;background:#0f0f0f;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 14px;font:inherit}
+label{font-weight:700;font-size:.92rem}footer{border-top:1px solid var(--line);margin-top:44px;padding-top:20px;color:#9b9587;font-size:.9rem}
+nav a{margin-right:14px;font-size:.92rem;text-decoration:none}code{background:#1b1b1b;padding:2px 6px;border-radius:6px;word-break:break-all}
+:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}</style></head>
+<body><div class="wrap">
+<nav aria-label="Principal"><a href="index.html">Página de vendas</a><a href="artigo-o-que-postar-salao.html">Ideias do que postar</a><a href="afiliados.html">Afiliados</a><a href="suporte.html">Suporte</a></nav>
+
+<p class="eyebrow">Programa de afiliados · 50% de comissão</p>
+<h1>Pacote do afiliado: é só copiar, adaptar e postar</h1>
+<p class="lead">Produto: <strong>Black Conteúdo Pronto — Salão &amp; Beleza 30 Dias</strong>, R$ 47, pagamento único. Comissão de 50% — na simulação da Kiwify, <strong>R$ 20,14 por venda confirmada</strong>. Aprovação manual, cookie de 30 dias, último clique. Sem promessa de volume de vendas.</p>
+<p><a class="btn" href="https://dashboard.kiwify.com/join/affiliate/glbE7OiE" rel="noopener">Pedir afiliação na Kiwify</a>
+<a class="btn btn-ghost" href="index.html">Ver página de vendas + amostra</a></p>
+
+<h2>Gerador de link com UTM (para saber de onde veio cada venda)</h2>
+<div class="card">
+<p class="muted">Cole o seu link de afiliado da Kiwify, escolha o canal e gere o link marcado. A origem aparece depois nas vendas da Kiwify (Vendas → Filtros → Parâmetros da URL).</p>
+<label for="afLink">Seu link de afiliado (checkout Kiwify)</label>
+<input id="afLink" placeholder="https://pay.kiwify.com.br/68lEIRh?afid=SEUCODIGO">
+<label for="canal">Canal</label>
+<select id="canal"><option value="pinterest">Pinterest</option><option value="tiktok">TikTok</option>
+<option value="grupo-facebook">Grupo Facebook</option><option value="telegram">Telegram</option>
+<option value="whatsapp">WhatsApp</option><option value="blog">Blog / artigo</option><option value="outro">Outro</option></select>
+<label for="campanha">Campanha (opcional, sem espaços)</label>
+<input id="campanha" placeholder="ex.: amostra-gratis">
+<button class="btn" id="gerar" type="button">Gerar link marcado</button>
+<label for="resultado" style="display:block;margin-top:16px">Link pronto</label>
+<textarea id="resultado" rows="3" readonly></textarea>
+<button class="btn btn-ghost" id="copiar" type="button">Copiar link</button>
+<p class="muted" id="msg" aria-live="polite"></p>
+</div>
+<script>
+document.getElementById('gerar').addEventListener('click',function(){
+  var raw=document.getElementById('afLink').value.trim();
+  var canal=document.getElementById('canal').value;
+  var camp=(document.getElementById('campanha').value.trim()||'black-salao').toLowerCase().replace(/[^a-z0-9-]+/g,'-');
+  var msg=document.getElementById('msg');
+  if(!raw){msg.textContent='Cole primeiro o seu link de afiliado da Kiwify.';return}
+  var u; try{u=new URL(raw)}catch(e){msg.textContent='Link inválido — confira e tente de novo.';return}
+  u.searchParams.set('utm_source',canal);
+  u.searchParams.set('utm_medium','afiliado');
+  u.searchParams.set('utm_campaign',camp);
+  u.searchParams.set('src','afiliado-'+canal);
+  document.getElementById('resultado').value=u.toString();
+  msg.textContent='Link gerado. Use um link marcado diferente para cada canal.';
+});
+document.getElementById('copiar').addEventListener('click',function(){
+  var t=document.getElementById('resultado'); t.select();
+  if(navigator.clipboard) navigator.clipboard.writeText(t.value);
+  document.getElementById('msg').textContent='Copiado.';
+});
+</script>
+
+<h2>Textos prontos (copiar e adaptar)</h2>
+<div class="card"><h3>Post curto</h3>
+<textarea rows="4" readonly>Dona de salão que trava no "o que eu posto hoje?": montei um material com 30 dias de posts, legendas e stories prontos para adaptar (R$ 47, pagamento único). Tem amostra grátis de 5 dias para olhar antes: [SEU LINK]</textarea></div>
+<div class="card"><h3>Story / status</h3>
+<textarea rows="3" readonly>Amostra grátis: 5 dias de conteúdo pronto para salão (post + legenda + stories). Baixa aqui e vê se faz sentido para você: [SEU LINK]</textarea></div>
+<div class="card"><h3>Grupo de beleza (só onde a regra permite oferta)</h3>
+<textarea rows="5" readonly>Compartilhando porque ajuda quem posta pouco por falta de ideia: material com 30 dias de conteúdo pronto para salão — posts, legendas, stories, roteiros de reels e mensagens de WhatsApp. Não promete cliente nem agenda cheia; é organização do que postar. Amostra grátis de 5 dias: [SEU LINK]</textarea></div>
+
+<h2>Roteiros faceless (sem aparecer, 15–25s)</h2>
+<div class="card"><ol>
+<li><strong>Gancho:</strong> "Você também trava no que postar no salão?" → tela com calendário de 30 dias → "Amostra grátis de 5 dias no link."</li>
+<li><strong>Antes/depois de rotina:</strong> semana sem post × semana com post pronto → texto na tela, sem rosto.</li>
+<li><strong>3 ideias:</strong> agenda da semana, dica rápida, cliente sumida → "As outras 27 estão no material."</li>
+<li><strong>Bastidor:</strong> tela montando arte no Canva gratuito com o texto pronto → "15 min por semana."</li>
+<li><strong>Objeção:</strong> "Não sei design" → "O texto vem pronto, você só adapta serviço e cidade."</li>
+</ol></div>
+
+<h2>Imagem para criativos</h2>
+<div class="card"><p class="muted">Capa oficial preto/dourado (use sem alterar preço nem prometer resultado):</p>
+<p><img src="https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg" alt="Capa Black Conteúdo Pronto" style="max-width:320px;border-radius:14px"></p>
+<p><code>https://cdn.kiwify.com.br/produtos/sg9oX7t4j8Z1N1w1fUoB-black-conteudo-pronto-salao-beleza-30-dias.jpg</code></p></div>
+
+<h2>Regras (obrigatórias)</h2>
+<div class="card"><ul>
+<li>Sem promessa de cliente, agenda cheia, faturamento ou "venda garantida" — nem para o salão, nem para você.</li>
+<li>Sem antes/depois de cliente real sem autorização; sem depoimento inventado; preço sempre R$ 47.</li>
+<li>Anúncio pago é permitido por sua conta, com seu link marcado e respeitando as regras acima.</li>
+<li>Não se passe pela marca nem crie página que confunda com a oficial.</li>
+<li>Descumprir pode gerar remoção do programa e perda de comissões pendentes, conforme as regras da Kiwify.</li>
+</ul></div>
+
+<footer><p><strong>Black Conteúdo Pronto — Salão &amp; Beleza 30 Dias.</strong> Material digital de apoio. Não promete clientes, agenda ou faturamento.</p>
+<p><a href="suporte.html">Suporte</a> · <a href="termos.html">Termos de uso</a> · <a href="privacidade.html">Privacidade</a> · <a href="afiliados.html">Afiliados</a></p></footer>
+</div>
+<script>
+/* Medição UTM sem cookies de terceiros: captura utm e src/sck da URL,
+   guarda na sessão e repassa aos links de checkout (Kiwify) e internos.
+   Sem UTM, marca src com a página de origem para a venda ter origem no Kiwify. */
+(function(){
+  var KEYS=['utm_source','utm_medium','utm_campaign','utm_term','utm_content','src','sck','s1','s2','s3'];
+  var q=new URLSearchParams(location.search), saved={};
+  try{saved=JSON.parse(sessionStorage.getItem('bcp_utm')||'{}')}catch(e){}
+  KEYS.forEach(function(k){var v=q.get(k); if(v) saved[k]=v.slice(0,120)});
+  try{sessionStorage.setItem('bcp_utm',JSON.stringify(saved))}catch(e){}
+  var page=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
+  document.querySelectorAll('a[href]').forEach(function(a){
+    var u; try{u=new URL(a.href,location.href)}catch(e){return}
+    var isCheckout=u.hostname==='pay.kiwify.com.br';
+    var isInternal=u.origin===location.origin;
+    if(!isCheckout && !isInternal) return;
+    KEYS.forEach(function(k){ if(saved[k] && !u.searchParams.has(k)) u.searchParams.set(k,saved[k]) });
+    if(isCheckout && !u.searchParams.has('src') && !u.searchParams.has('utm_source'))
+      u.searchParams.set('src','pagina-'+page);
+    a.href=u.toString();
+    if(isCheckout) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'checkout_click',page:page,utm:saved});
+    });
+    if(a.hasAttribute('download')) a.addEventListener('click',function(){
+      window.dataLayer=window.dataLayer||[];
+      window.dataLayer.push({event:'sample_download',page:page,utm:saved});
+    });
+  });
+})();
+</script>
+</body></html>

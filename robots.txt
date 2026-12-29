@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rayssarios14-byte.github.io/black-salao/sitemap.xml
